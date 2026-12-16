@@ -1,7 +1,11 @@
+export type Tag = "Entertainment & Brand" | "Systems & Product" | "Content & Social";
+
 export interface Project {
   id: string;
   title: string;
-  category: "marketing" | "film" | "social";
+  tags: Tag[];
+  /** 1 = flagship case study, 2 = supporting case study, 3 = experience-list item (no full case study page surfaced in nav) */
+  tier: 1 | 2 | 3;
   description: string;
   fullDescription: string;
   thumbnail: string;
@@ -12,128 +16,118 @@ export interface Project {
   client?: string;
   role: string;
   tools: string[];
+  /** Case-study template fields (tier 1 & 2 projects) */
+  challenge?: string;
+  idea?: string;
+  contribution?: string;
+  result?: string;
 }
 
 export const projects: Project[] = [
-  // Marketing Projects
   {
     id: "roc-nation-paper-planes",
     title: "Roc Nation x Paper Planes Campaign",
-    category: "marketing",
-    description: "Cross-brand marketing campaign development and social media content creation.",
-    fullDescription: "As a Digital Marketing & Strategy Intern at Roc Nation (Summer 2025), created and presented a comprehensive cross-brand marketing campaign between Paper Planes and a Roc Nation client. Filmed and edited social media content generating over 2,000 views per video. Curated weekly social media trend reports to assist digital media managers in content planning for high-profile clients. Restructured client information databases and automated systems to send timely reminders to key managers.",
+    tags: ["Entertainment & Brand", "Content & Social"],
+    tier: 1,
+    description: "Cross-brand campaign strategy, content production, and client-systems work for a Roc Nation client.",
+    fullDescription: "As a Digital Marketing & Strategy Intern at Roc Nation (Summer 2025), created and presented a cross-brand marketing campaign between the Paper Planes brand and a Roc Nation client. Filmed and edited social content for Paper Planes generating over 2,000 views per video. Curated weekly social media trend reports to assist digital media managers in content planning for clients. Restructured client information databases and automated systems to send timely reminders to key managers.",
     thumbnail: "/placeholder.svg",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
     mediaType: "slideshow",
-    date: "2025",
+    date: "Summer 2025",
     client: "Roc Nation / Paper Planes",
     role: "Digital Marketing & Strategy Intern",
-    tools: ["Adobe Premiere Pro", "Social Media Analytics", "Content Strategy"],
+    tools: ["Adobe Premiere Pro", "Social Media Analytics", "Content Strategy", "Trend Analysis"],
+    challenge: "Paper Planes needed a cross-brand campaign concept built for a Roc Nation client, and the digital media team was re-keying client contact and reminder information by hand every time a schedule changed.",
+    idea: "Build and pitch the campaign concept directly, then fix the system behind it — restructure the client information database and automate the reminders that kept managers on schedule.",
+    contribution: "Owned the campaign concept end-to-end, from pitch deck to presentation, alongside the weekly trend reports the digital media managers used for content planning. Rebuilt the client database structure and its automated reminder system.",
+    result: "Campaign presented to the Roc Nation / Paper Planes team; social content generated 2,000+ views per video; weekly trend reports were adopted into the team's ongoing content-planning process.",
   },
   {
-    id: "adamit-brand-strategy",
-    title: "Adamit Productions Multi-Brand Strategy",
-    category: "marketing",
-    description: "Digital marketing strategy for 4 brands with 60k+ followers and 200k monthly views.",
-    fullDescription: "As Digital Marketing & Social Media Strategy Manager at Adamit Productions (2023-Present), developed and managed social media marketing strategies for 4 brands, growing audiences to over 60,000 followers and generating 200,000 views per month. Designed comprehensive branding guides to streamline and optimize branding strategy, creating cohesive messaging and visual identity. Conducted market research on paid advertisement platforms, SEO content blogging, and brand partnerships. Created bi-monthly data-driven analytics reports to summarize social media performance.",
+    id: "adamit-productions",
+    title: "Adamit Productions — Social Media & Digital Marketing",
+    tags: ["Content & Social", "Entertainment & Brand"],
+    tier: 1,
+    description: "Social strategy and brand systems across 4 brands — 60k+ followers, 200k+ views per month.",
+    fullDescription: "As Social Media & Digital Marketing Manager at Adamit Productions (October 2023–Present), develop and manage social media marketing strategies for 4 brands, growing combined audiences to over 60,000 followers and generating 200,000+ views per month. Designed a comprehensive branding guide to streamline and optimize the company's branding strategy, creating cohesive messaging and visual identity across the company and its subsidiary brands. Conduct market research on paid advertising platforms, SEO content blogging, and brand partnerships. Produce bi-monthly data-driven analytics reports to summarize social performance across all four brands.",
     thumbnail: "/placeholder.svg",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
     mediaType: "slideshow",
-    date: "2023-Present",
+    date: "October 2023 – Present",
     client: "Adamit Productions",
-    role: "Digital Marketing & Social Media Strategy Manager",
-    tools: ["Metricool", "Manychat", "Google Ads", "Mailchimp", "WordPress"],
+    role: "Social Media & Digital Marketing Manager",
+    tools: ["Metricool", "Manychat", "Google Ads", "Mailchimp", "WordPress", "Canva", "Content Calendars"],
+    challenge: "Four brands under one company were posting without a shared visual identity or message, with no repeatable system for turning content into audience growth or revenue.",
+    idea: "Design one branding guide that unified messaging and visual identity across all four brands, then build the content, partnership, and reporting systems to run against it consistently.",
+    contribution: "Own social strategy for all four brands: content calendars, brand partnerships, paid ad and SEO research, and the bi-monthly analytics reporting that tracks what's working.",
+    result: "Combined audiences grew to 60,000+ followers and 200,000+ views per month, with brand partnerships secured and monetization revenue increased across the portfolio.",
   },
   {
     id: "possible-consulting",
     title: "Possible Consulting Capstone Project",
-    category: "marketing",
+    tags: ["Systems & Product"],
+    tier: 3,
     description: "Strategic consulting project simulating real client work and recommendations.",
-    fullDescription: "Selected as 1 of 40 students for competitive consulting program focused on strategic thinking and client strategy. Strengthened skills in market analysis and problem-solving through workshops and case studies. Completed a capstone project simulating real client work and strategic recommendations, applying data-driven insights to business challenges.",
+    fullDescription: "Selected as 1 of 40 students for a competitive consulting program focused on strategic thinking and client strategy. Strengthened skills in market analysis and problem-solving through workshops and case studies. Completed a capstone project simulating real client work and strategic recommendations, applying data-driven insights to business challenges.",
     thumbnail: "/placeholder.svg",
     images: ["/placeholder.svg", "/placeholder.svg"],
     mediaType: "slideshow",
-    date: "2025",
+    date: "Sep–Oct 2025",
     client: "Possible Consulting Career Accelerator",
     role: "Consulting Participant",
     tools: ["Market Analysis", "Strategic Planning", "Client Strategy"],
   },
-  // Film Projects
   {
     id: "camp-nesher-theater",
     title: "Camp Nesher Theater Productions",
-    category: "film",
+    tags: ["Entertainment & Brand"],
+    tier: 3,
     description: "Assistant Theater Director managing 2-3 productions per summer with 100+ performers.",
-    fullDescription: "Served as Assistant Theater Director at Camp Nesher for three summers (2022-2024), producing 2-3 theater performances each summer with 100+ campers aged 9-14 per production. Assisted with organizing and leading rehearsals, choreographing dance routines, writing scripts, and constructing props and sets. Developed and taught a daily improv theater curriculum for campers. Also assisted in the camp's choirs as soprano section leader, learning and teaching music to co-staff and campers.",
+    fullDescription: "Served as Assistant Theater Director at Camp Nesher for three summers (2022-2024), producing 2-3 theater performances each summer with 100+ campers aged 9-15 per production. Assisted with organizing and leading rehearsals, choreographing dance routines, writing scripts, and constructing props and sets. Developed and taught a daily improv theater curriculum for campers. Also assisted in the camp's choirs as soprano section leader, learning and teaching music to co-staff and campers.",
     thumbnail: "/placeholder.svg",
     images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
     mediaType: "slideshow",
-    date: "2022-2024",
-    role: "Assistant Theater Director & Improv Specialist",
+    date: "Summers 2022–2024",
+    role: "Assistant Theater Director, Improv Specialist & Counselor",
     tools: ["Directing", "Choreography", "Scriptwriting", "Production Design"],
   },
   {
     id: "brandeis-film-projects",
-    title: "Brandeis Film & Media Projects",
-    category: "film",
+    title: "Brandeis Film & Media Coursework",
+    tags: ["Entertainment & Brand"],
+    tier: 3,
     description: "Film, Television & Interactive Media coursework and creative projects.",
     fullDescription: "As a Film, Television & Interactive Media major at Brandeis University, developing skills in video production, storytelling, and media creation. Combining creative filmmaking with marketing expertise to produce compelling content that connects with audiences. Currently building a portfolio of student film work and collaborative projects.",
     thumbnail: "/placeholder.svg",
     images: ["/placeholder.svg"],
     mediaType: "image",
-    date: "2024-Present",
+    date: "2024–Present",
     role: "Film Student",
     tools: ["Adobe Premiere Pro", "CapCut", "Video Production"],
-  },
-  // Social Media Projects
-  {
-    id: "adamit-social-media",
-    title: "Adamit Productions Social Strategy",
-    category: "social",
-    description: "Multi-platform social media management generating 200k+ monthly views.",
-    fullDescription: "Managed social media content across all platforms for multiple brands under Adamit Productions. Scripted, scheduled, analyzed, and managed content strategies. Created digital marketing campaigns to boost brand awareness, including launching email lists, creating content calendars, and building ad campaign strategies. Secured brand partnerships and increased monetization revenue through strategic content planning.",
-    thumbnail: "/placeholder.svg",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
-    mediaType: "image",
-    date: "2023-Present",
-    client: "Adamit Productions",
-    role: "Social Media Strategy Manager",
-    tools: ["Metricool", "Canva", "Content Calendars", "Analytics"],
   },
   {
     id: "manginah-acapella",
     title: "Manginah Acapella Social Media",
-    category: "social",
+    tags: ["Content & Social"],
+    tier: 3,
     description: "Communications and social media presence for Brandeis acapella group.",
-    fullDescription: "As Communications Coordinator for Manginah Acapella Group at Brandeis University (2025-Present), manage the group's social media presence and create content to promote events and performances. Develop engaging content that showcases the group's performances and builds audience engagement within the Brandeis community.",
+    fullDescription: "As Communications Coordinator for Manginah Acapella Group at Brandeis University (May 2025–Present), manage the group's social media presence and create content to promote events and performances. Develop engaging content that showcases the group's performances and builds audience engagement within the Brandeis community.",
     thumbnail: "/placeholder.svg",
     images: ["/placeholder.svg", "/placeholder.svg"],
     mediaType: "image",
-    date: "2025-Present",
+    date: "May 2025–Present",
     client: "Manginah Acapella Group",
     role: "Communications Coordinator",
     tools: ["Social Media Management", "Content Creation", "Event Promotion"],
   },
-  {
-    id: "roc-nation-social",
-    title: "Roc Nation Social Content",
-    category: "social",
-    description: "Social media content creation and trend analysis for high-profile clients.",
-    fullDescription: "Created content ideas and filmed/edited social media videos for Paper Planes and Roc Nation's social channels. Curated weekly social media trend reports to inform content planning for the digital marketing team. Videos generated over 2,000 views each, contributing to brand engagement and audience growth.",
-    thumbnail: "/placeholder.svg",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
-    mediaType: "image",
-    date: "2025",
-    client: "Roc Nation",
-    role: "Digital Marketing & Strategy Intern",
-    tools: ["Adobe Premiere Pro", "Trend Analysis", "Content Strategy"],
-  },
 ];
 
-export const getProjectsByCategory = (category: Project["category"]) => {
-  return projects.filter((p) => p.category === category);
-};
+export const tags: Tag[] = ["Entertainment & Brand", "Systems & Product", "Content & Social"];
 
-export const getProjectById = (id: string) => {
-  return projects.find((p) => p.id === id);
-};
+export const getWorkProjects = () => projects.filter((p) => p.tier <= 2);
+
+export const getExperienceProjects = () => projects.filter((p) => p.tier === 3);
+
+export const getProjectsByTag = (tag: Tag) => getWorkProjects().filter((p) => p.tags.includes(tag));
+
+export const getProjectById = (id: string) => projects.find((p) => p.id === id);

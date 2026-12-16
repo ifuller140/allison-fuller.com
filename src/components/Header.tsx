@@ -3,9 +3,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", path: "/" },
-  { label: "Marketing", path: "/projects" },
-  { label: "Film", path: "/film" },
-  { label: "Social Media", path: "/social" },
+  { label: "Work", path: "/work" },
   { label: "About", path: "/about" },
   { label: "Resume", path: "/resume.pdf" },
 ];

@@ -10,7 +10,7 @@ const Footer = () => {
               Allison Fuller
             </Link>
             <p className="mt-4 text-muted-foreground max-w-sm">
-              Digital marketing and content strategist at Brandeis University.
+              Studying Business &amp; Film at Brandeis University.
               Seeking Summer 2026 internship opportunities.
             </p>
           </div>
@@ -18,13 +18,17 @@ const Footer = () => {
           <div>
             <h4 className="font-medium text-foreground mb-4">Navigation</h4>
             <ul className="space-y-3">
-              {["Home", "Marketing", "Film", "Social Media", "About"].map((item) => (
-                <li key={item}>
+              {[
+                { label: "Home", path: "/" },
+                { label: "Work", path: "/work" },
+                { label: "About", path: "/about" },
+              ].map((item) => (
+                <li key={item.path}>
                   <Link
-                    to={item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "-")}`}
+                    to={item.path}
                     className="text-muted-foreground hover:text-accent transition-colors"
                   >
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}

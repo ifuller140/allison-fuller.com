@@ -12,33 +12,32 @@ const AboutPage = () => {
                 About Me
               </p>
               <h1 className="font-display text-5xl lg:text-6xl font-semibold text-foreground mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "100ms" }}>
-                Digital Marketing
+                Storyteller.
                 <br />
-                <span className="italic font-normal">& Content Strategist</span>
+                <span className="italic font-normal">Strategist. Builder.</span>
               </h1>
 
               <div className="space-y-6 text-lg text-muted-foreground opacity-0 animate-fade-in" style={{ animationDelay: "200ms" }}>
                 <p>
-                  I'm a digital marketing and content strategist passionate about
-                  turning creative ideas into high-impact storytelling. Currently studying
-                  Business (Marketing specialization) and Film/TV/Media at Brandeis University,
-                  I'm building a strong foundation in brand strategy, media production, and
-                  audience engagement.
+                  I run social and digital marketing for four brands at Adamit Productions —
+                  60,000+ followers, 200,000+ views a month — and spent Summer 2025 at Roc Nation,
+                  where I pitched a cross-brand campaign for Paper Planes and rebuilt the client
+                  database and reminder system the digital media team runs on. I'm currently a
+                  sophomore at Brandeis University, pursuing a dual BA in Business (Marketing)
+                  and Film, Television & Interactive Media.
                 </p>
                 <p>
-                  I've managed social media and digital campaigns for brands in
-                  entertainment, tech, and lifestyle — including developing multi-platform
-                  strategy for four brands at Adamit Productions and contributing to digital
-                  initiatives at Roc Nation. Whether I'm producing short-form content,
-                  analyzing performance trends, creating brand identity guides, or supporting
-                  cross-brand collaborations, I approach marketing with a balance of
-                  creativity, data, and strategic thinking.
+                  What connects that work is the same instinct in both directions: I build the
+                  story and the system behind it. A branding guide is only as good as the
+                  reporting process that keeps it consistent; a campaign pitch is only as good
+                  as the database that makes sure the right person acts on it. I approach
+                  marketing with that balance of creativity and structure.
                 </p>
                 <p>
                   I'm especially interested in roles that combine brand storytelling,
-                  social media, content production, and entertainment marketing. I love
-                  working in fast-paced, collaborative environments where I can bring ideas
-                  to life and help brands connect meaningfully with their audiences.
+                  social strategy, and entertainment marketing — ideally somewhere fast-paced
+                  and collaborative, where I can help a team connect with its audience and
+                  build the systems that make that connection repeatable.
                 </p>
               </div>
 
@@ -70,7 +69,11 @@ const AboutPage = () => {
 
             <div className="relative opacity-0 animate-fade-in" style={{ animationDelay: "200ms" }}>
               <div className="aspect-[3/4] bg-card rounded-lg overflow-hidden">
-                <div className="w-full h-full bg-secondary" />
+                <img
+                  src="/headshot.png"
+                  alt="Allison Fuller"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/10 rounded-lg" />
               <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/5 rounded-full" />

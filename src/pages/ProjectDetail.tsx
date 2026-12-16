@@ -35,33 +35,28 @@ const ProjectDetail = () => {
   const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
   const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
-  const categoryLabel = {
-    marketing: "Marketing",
-    film: "Film",
-    social: "Social Media",
-  }[project.category];
-
-  const categoryPath = {
-    marketing: "/projects",
-    film: "/film",
-    social: "/social",
-  }[project.category];
+  const caseStudySections = [
+    { label: "01 — The Challenge", body: project.challenge },
+    { label: "02 — The Idea", body: project.idea },
+    { label: "03 — My Role", body: project.contribution },
+    { label: "05 — The Result", body: project.result },
+  ].filter((section) => section.body);
 
   return (
     <Layout>
       <article className="pt-32 pb-20">
         <div className="container mx-auto px-6 lg:px-12">
           <Link
-            to={categoryPath}
+            to="/work"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8 opacity-0 animate-fade-in"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm uppercase tracking-widest">Back to {categoryLabel}</span>
+            <span className="text-sm uppercase tracking-widest">Back to Work</span>
           </Link>
 
           <div className="max-w-4xl">
             <p className="text-sm font-medium uppercase tracking-[0.3em] text-accent mb-4 opacity-0 animate-fade-in" style={{ animationDelay: "100ms" }}>
-              {project.date} — {categoryLabel}
+              {project.date} — {project.tags.join(" · ")}
             </p>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-6 opacity-0 animate-fade-in" style={{ animationDelay: "150ms" }}>
               {project.title}
@@ -73,7 +68,7 @@ const ProjectDetail = () => {
         </div>
 
         <div className="mt-16 opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
-          {project.category === "film" && project.videoUrl ? (
+          {project.videoUrl ? (
             <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-2xl">
               <iframe
                 src={project.videoUrl}
@@ -116,13 +111,28 @@ const ProjectDetail = () => {
 
         <div className="container mx-auto px-6 lg:px-12 mt-20">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-            <div className="lg:col-span-2 opacity-0 animate-fade-in" style={{ animationDelay: "300ms" }}>
-              <h2 className="font-display text-2xl font-semibold text-foreground mb-6">
-                About the Project
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {project.fullDescription}
-              </p>
+            <div className="lg:col-span-2 space-y-12 opacity-0 animate-fade-in" style={{ animationDelay: "300ms" }}>
+              {caseStudySections.length > 0 ? (
+                caseStudySections.map((section) => (
+                  <div key={section.label}>
+                    <h2 className="font-display text-2xl font-semibold text-foreground mb-4">
+                      {section.label}
+                    </h2>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      {section.body}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <div>
+                  <h2 className="font-display text-2xl font-semibold text-foreground mb-6">
+                    About the Project
+                  </h2>
+                  <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                    {project.fullDescription}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="space-y-8 opacity-0 animate-fade-in" style={{ animationDelay: "350ms" }}>

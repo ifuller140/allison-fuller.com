@@ -1,10 +1,26 @@
 import Layout from "@/components/Layout";
 import Hero from "@/components/Hero";
 import ProjectGrid from "@/components/ProjectGrid";
-import { projects } from "@/lib/data";
+import { getWorkProjects, projects } from "@/lib/data";
+
+const capabilities = [
+  {
+    title: "Entertainment & Brand",
+    description: "Cross-brand campaign strategy and content for entertainment-industry clients, from concept to presentation.",
+  },
+  {
+    title: "Content & Social Systems",
+    description: "Multi-brand social strategy, branding guides, and the reporting cadence that keeps them consistent.",
+  },
+  {
+    title: "Systems & Product",
+    description: "The databases, automations, and processes that make the creative work repeatable.",
+  },
+];
 
 const Index = () => {
-  const featuredProjects = projects.slice(0, 6);
+  const featuredProjects = getWorkProjects();
+  const experienceItems = [...projects].sort((a, b) => a.tier - b.tier);
 
   return (
     <Layout>
@@ -14,46 +30,70 @@ const Index = () => {
         <ProjectGrid
           projects={featuredProjects}
           title="Selected Work"
-          subtitle="A curated collection of projects across marketing, film, and social media."
+          subtitle="Campaign strategy and content work, and the systems built to run it."
         />
       </div>
 
       <section className="py-20 lg:py-32 bg-card">
         <div className="container mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="font-display text-4xl lg:text-5xl font-semibold text-foreground mb-6">
-                Let's Create
-                <br />
-                <span className="italic font-normal">Something Great</span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-4">
-                I'm a sophomore at Brandeis University studying Business and Film, and I'm
-                actively seeking a Summer 2026 internship in digital marketing, brand strategy,
-                or entertainment marketing.
-              </p>
-              <p className="text-lg text-muted-foreground mb-8">
-                Whether you need strategic social media management, compelling content creation,
-                or data-driven marketing insights, I'd love to bring my creativity and skills to your team.
-              </p>
-              <a
-                href="/contact"
-                className="inline-flex px-8 py-4 bg-foreground text-background text-sm font-medium tracking-wide uppercase rounded-full hover:bg-accent transition-colors duration-300"
-              >
-                Let's Connect
-              </a>
-            </div>
+          <div className="max-w-3xl mb-16">
+            <h2 className="font-display text-4xl lg:text-5xl font-semibold text-foreground mb-6">
+              Storyteller.
+              <br />
+              <span className="italic font-normal">Strategist. Builder.</span>
+            </h2>
+            <p className="text-lg text-muted-foreground mb-4">
+              I'm a sophomore at Brandeis University studying Business and Film, and I'm
+              actively seeking a Summer 2026 internship in digital marketing, brand strategy,
+              or entertainment marketing.
+            </p>
+            <p className="text-lg text-muted-foreground mb-8">
+              Whether it's pitching a cross-brand campaign or rebuilding the database behind it,
+              I move between storytelling and the systems that support it.
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex px-8 py-4 bg-foreground text-background text-sm font-medium tracking-wide uppercase rounded-full hover:bg-accent transition-colors duration-300"
+            >
+              Let's Connect
+            </a>
+          </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="aspect-square bg-secondary rounded-lg" />
-                <div className="aspect-[4/3] bg-secondary rounded-lg" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {capabilities.map((capability) => (
+              <div key={capability.title} className="p-8 bg-background rounded-lg">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-3">
+                  {capability.title}
+                </h3>
+                <p className="text-muted-foreground">{capability.description}</p>
               </div>
-              <div className="space-y-4 pt-8">
-                <div className="aspect-[4/3] bg-secondary rounded-lg" />
-                <div className="aspect-square bg-secondary rounded-lg" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-32">
+        <div className="container mx-auto px-6 lg:px-12">
+          <h2 className="font-display text-3xl font-semibold text-foreground mb-10">
+            Experience
+          </h2>
+          <div className="divide-y divide-border border-t border-b border-border">
+            {experienceItems.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-5"
+              >
+                <div>
+                  <p className="font-display text-lg text-foreground">
+                    {item.client || item.title}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{item.role}</p>
+                </div>
+                <p className="text-sm text-muted-foreground uppercase tracking-widest">
+                  {item.date}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

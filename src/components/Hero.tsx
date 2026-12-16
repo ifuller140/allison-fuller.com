@@ -21,12 +21,13 @@ const Hero = () => {
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-semibold text-foreground leading-[0.95] mb-6 opacity-0 animate-fade-in" style={{ animationDelay: "100ms" }}>
               Allison Fuller
               <br />
-              <span className="italic font-normal text-3xl md:text-5xl lg:text-6xl block mt-2">Digital Marketing & Content Strategist</span>
+              <span className="italic font-normal text-3xl md:text-5xl lg:text-6xl block mt-2">Storyteller. Strategist. Builder.</span>
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "200ms" }}>
-              Passionate about turning creative ideas into high-impact storytelling.
-              Building brands through strategic social media, content production, and data-driven marketing.
+              I work at the intersection of entertainment, brand, and the systems that
+              run underneath both — from a cross-brand campaign for Roc Nation and Paper
+              Planes to the databases and reporting systems that kept it running on schedule.
             </p>
 
             <div className="inline-block px-6 py-3 bg-accent/10 border border-accent/30 rounded-full mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
