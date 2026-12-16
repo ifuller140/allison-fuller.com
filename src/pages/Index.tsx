@@ -43,8 +43,8 @@ const Index = () => {
               <span className="italic font-normal">Strategist. Builder.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-4">
-              I'm a sophomore at Brandeis University studying Business and Film, and I'm
-              actively seeking a Summer 2026 internship in digital marketing, brand strategy,
+              I'm a junior at Brandeis University studying Business and Film, and I'm
+              actively seeking a Summer 2027 internship in film &amp; TV production, development,
               or entertainment marketing.
             </p>
             <p className="text-lg text-muted-foreground mb-8">

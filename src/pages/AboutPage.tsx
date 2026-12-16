@@ -23,7 +23,7 @@ const AboutPage = () => {
                   60,000+ followers, 200,000+ views a month — and spent Summer 2025 at Roc Nation,
                   where I pitched a cross-brand campaign for Paper Planes and rebuilt the client
                   database and reminder system the digital media team runs on. I'm currently a
-                  sophomore at Brandeis University, pursuing a dual BA in Business (Marketing)
+                  junior at Brandeis University, pursuing a dual BA in Business (Marketing)
                   and Film, Television & Interactive Media.
                 </p>
                 <p>
@@ -43,7 +43,7 @@ const AboutPage = () => {
 
               <div className="mt-8 p-6 bg-accent/10 border border-accent/30 rounded-lg opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
                 <p className="text-accent font-medium text-center">
-                  🎯 Actively seeking a Summer 2026 internship in marketing, brand strategy, or entertainment
+                  🎯 Actively seeking a Summer 2027 internship in film &amp; TV production, development, or entertainment marketing
                 </p>
               </div>
 
@@ -70,7 +70,7 @@ const AboutPage = () => {
             <div className="relative opacity-0 animate-fade-in" style={{ animationDelay: "200ms" }}>
               <div className="aspect-[3/4] bg-card rounded-lg overflow-hidden">
                 <img
-                  src="/headshot.png"
+                  src="/headshot-portrait.jpg"
                   alt="Allison Fuller"
                   className="w-full h-full object-cover"
                 />

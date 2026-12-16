@@ -32,7 +32,7 @@ const Hero = () => {
 
             <div className="inline-block px-6 py-3 bg-accent/10 border border-accent/30 rounded-full mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
               <p className="text-accent font-medium">
-                🎯 Seeking Summer 2026 Internship in Marketing, Brand Strategy, or Entertainment
+                🎯 Seeking Summer 2027 Internship in Film &amp; TV Production, Development, or Entertainment Marketing
               </p>
             </div>
 
@@ -59,7 +59,7 @@ const Hero = () => {
             <div className="relative w-72 h-72 md:w-96 md:h-96 lg:w-[32rem] lg:h-[32rem] mx-auto">
               <div className="absolute inset-0 bg-accent/10 rounded-full blur-2xl transform translate-x-4 translate-y-4" />
               <img
-                src="/headshot.png"
+                src="/headshot.jpg"
                 alt="Allison Fuller"
                 className="relative w-full h-full object-cover rounded-full border-4 border-background shadow-2xl"
               />

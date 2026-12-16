@@ -11,7 +11,7 @@ const Footer = () => {
             </Link>
             <p className="mt-4 text-muted-foreground max-w-sm">
               Studying Business &amp; Film at Brandeis University.
-              Seeking Summer 2026 internship opportunities.
+              Seeking Summer 2027 internship opportunities.
             </p>
           </div>
 
