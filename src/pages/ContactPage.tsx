@@ -74,8 +74,7 @@ const ContactPage = () => {
               Let's Connect
             </h1>
             <p className="text-lg text-muted-foreground opacity-0 animate-fade-in" style={{ animationDelay: "200ms" }}>
-              I'm actively seeking a Summer 2027 internship in film &amp; TV production, development,
-              or entertainment marketing. If you're working on something creative, strategic, or
+              If you're working on something creative, strategic, or
               media-focused — I'd love to hear from you.
             </p>
           </div>
@@ -178,27 +177,6 @@ const ContactPage = () => {
                     <span>Connect on LinkedIn</span>
                   </a>
                 </div>
-              </div>
-
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-foreground mb-6">
-                  Availability
-                </h3>
-                <p className="text-muted-foreground">
-                  Currently a junior at Brandeis University, seeking a Summer 2027 internship.
-                  Available for full-time summer opportunities from May – August 2027.
-                </p>
-              </div>
-
-              <div className="p-8 bg-card rounded-lg border border-accent/30">
-                <h3 className="font-display text-xl font-semibold text-foreground mb-4">
-                  🎯 Summer 2027 Internship
-                </h3>
-                <p className="text-muted-foreground text-sm">
-                  I'm actively seeking internship opportunities in digital marketing,
-                  brand strategy, social media, or entertainment marketing. Let's discuss
-                  how I can contribute to your team!
-                </p>
               </div>
             </div>
           </div>

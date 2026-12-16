@@ -11,7 +11,6 @@ const Footer = () => {
             </Link>
             <p className="mt-4 text-muted-foreground max-w-sm">
               Studying Business &amp; Film at Brandeis University.
-              Seeking Summer 2027 internship opportunities.
             </p>
           </div>
 
@@ -57,14 +56,12 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/resume"
                   className="text-muted-foreground hover:text-accent transition-colors"
                 >
                   Resume
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

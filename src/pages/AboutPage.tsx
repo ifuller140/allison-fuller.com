@@ -41,12 +41,6 @@ const AboutPage = () => {
                 </p>
               </div>
 
-              <div className="mt-8 p-6 bg-accent/10 border border-accent/30 rounded-lg opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
-                <p className="text-accent font-medium text-center">
-                  🎯 Actively seeking a Summer 2027 internship in film &amp; TV production, development, or entertainment marketing
-                </p>
-              </div>
-
               <div className="mt-12 flex items-center gap-6 opacity-0 animate-fade-in" style={{ animationDelay: "300ms" }}>
                 <a
                   href="mailto:arfuller18@gmail.com"

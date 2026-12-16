@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowDown } from "lucide-react";
 
 const Hero = () => {
@@ -30,12 +31,6 @@ const Hero = () => {
               Planes to the databases and reporting systems that kept it running on schedule.
             </p>
 
-            <div className="inline-block px-6 py-3 bg-accent/10 border border-accent/30 rounded-full mb-8 opacity-0 animate-fade-in" style={{ animationDelay: "250ms" }}>
-              <p className="text-accent font-medium">
-                🎯 Seeking Summer 2027 Internship in Film &amp; TV Production, Development, or Entertainment Marketing
-              </p>
-            </div>
-
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 opacity-0 animate-fade-in" style={{ animationDelay: "300ms" }}>
               <a
                 href="#work"
@@ -43,14 +38,12 @@ const Hero = () => {
               >
                 View My Work
               </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/resume"
                 className="px-8 py-4 border border-accent text-accent text-sm font-medium tracking-wide uppercase rounded-full hover:bg-accent hover:text-background transition-colors duration-300"
               >
                 View Resume
-              </a>
+              </Link>
             </div>
           </div>
 
