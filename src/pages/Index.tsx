@@ -1,7 +1,7 @@
 import Layout from "@/components/Layout";
 import Hero from "@/components/Hero";
 import ProjectGrid from "@/components/ProjectGrid";
-import { getWorkProjects, projects } from "@/lib/data";
+import { getWorkProjects, getExperienceItems } from "@/lib/data";
 
 const capabilities = [
   {
@@ -20,7 +20,7 @@ const capabilities = [
 
 const Index = () => {
   const featuredProjects = getWorkProjects();
-  const experienceItems = [...projects].sort((a, b) => a.tier - b.tier);
+  const experienceItems = getExperienceItems();
 
   return (
     <Layout>
@@ -83,7 +83,7 @@ const Index = () => {
               >
                 <div>
                   <p className="font-display text-lg text-foreground">
-                    {item.client || item.title}
+                    {item.org || item.client || item.title}
                   </p>
                   <p className="text-sm text-muted-foreground">{item.role}</p>
                 </div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Layout from "@/components/Layout";
 import ProjectGrid from "@/components/ProjectGrid";
-import { getWorkProjects, tags, Tag } from "@/lib/data";
+import { getWorkProjects, getMoreWork, tags, Tag } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const WorkPage = () => {
@@ -9,6 +9,7 @@ const WorkPage = () => {
   const workProjects = getWorkProjects();
   const filteredProjects =
     activeTag === "All" ? workProjects : workProjects.filter((p) => p.tags.includes(activeTag));
+  const moreWork = getMoreWork().filter((p) => activeTag === "All" || p.tags.includes(activeTag));
 
   return (
     <Layout>
@@ -47,6 +48,16 @@ const WorkPage = () => {
       </section>
 
       <ProjectGrid projects={filteredProjects} title="" />
+
+      {moreWork.length > 0 && (
+        <div className="-mt-16">
+          <ProjectGrid
+            projects={moreWork}
+            title="More Work"
+            subtitle="Class case studies and programs."
+          />
+        </div>
+      )}
     </Layout>
   );
 };
